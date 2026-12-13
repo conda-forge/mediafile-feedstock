@@ -1,13 +1,13 @@
 {% set name = "mediafile" %}
-{% set version = "0.17.0" %}
+{% set version = "0.18.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/mediafile-{{ version }}.tar.gz
-  sha256: 80c9003fd25d7096a7237e3b58e6ff018ef67f9c39900feafacabac1742c7d3a
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/mediafile-{{ version }}.tar.gz
+  sha256: 2736fbfeaba1dc5d25a204663517e56131ebd5ba3c5f07839d91a1aef65fc511
 
 build:
   noarch: python
