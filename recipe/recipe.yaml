@@ -9,7 +9,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/mediafile-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/mediafile-${{ version }}.tar.gz
   sha256: 2736fbfeaba1dc5d25a204663517e56131ebd5ba3c5f07839d91a1aef65fc511
 
 build:
