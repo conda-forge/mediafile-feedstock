@@ -1,0 +1,53 @@
+schema_version: 1
+
+context:
+  name: mediafile
+  version: "0.18.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/mediafile-${{ version }}.tar.gz
+  sha256: 2736fbfeaba1dc5d25a204663517e56131ebd5ba3c5f07839d91a1aef65fc511
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - poetry-core
+  run:
+    - mutagen >=1.46
+    - python >=${{ python_min }}
+    - filetype >=1.2.0
+
+tests:
+  - python:
+      imports:
+        - mediafile
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Handles low-level interfacing for files' tags.
+  license: MIT
+  license_file: LICENSE
+  description: |
+    MediaFile is a simple interface to the metadata tags for many audio file formats. It wraps Mutagen, a high-quality library for low-level tag manipulation, with a high-level, format-independent interface for a common set of tags.
+
+
+  homepage: https://github.com/beetbox/mediafile
+  repository: https://github.com/beetbox/mediafile
+  documentation: https://mediafile.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - HeavyTony2
